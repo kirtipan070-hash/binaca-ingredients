@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binaca | The Truth Code</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FDFDFD;
+            --text: #1A1A1A;
+            --accent: #D4AF37; 
+            --card-bg: #FFFFFF;
+            --border: #EEEEEE;
+            --header-gradient: linear-gradient(135deg, #FFF9E6 0%, #FDFDFD 100%);
+            --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.pm-mode {
+            --bg: #0A0E23;
+            --text: #F8F9FA;
+            --accent: #5C6BC0; 
+            --card-bg: #161B33;
+            --border: #2D334D;
+            --header-gradient: linear-gradient(135deg, #0A0E23 0%, #1A237E 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--header-gradient);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            letter-spacing: 4px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .toggle-btn {
+            margin-top: 25px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            border: 2px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .toggle-btn:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero-info {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .hero-info h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .ing-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .ing-name {
+            font-weight: 600;
+            font-size: 1.15rem;
+            display: block;
+            margin-bottom: 6px;
+            color: var(--accent);
+        }
+
+        .ing-benefit {
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        .clean-standard {
+            background: rgba(128, 128, 128, 0.08);
+            padding: 35px 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin: 5px;
+            display: inline-block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 0.75rem;
+            opacity: 0.4;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body class="am-mode" id="themeBody">
+
+<header>
+    <h1>BINACA</h1>
+    <button class="toggle-btn" onclick="toggleTheme()" id="modeBtn">Switch to PM Ritual</button>
+</header>
+
+<div class="container">
+    <div class="hero-info">
+        <h2 id="modeTitle">☀️ Sunrise Shield (AM)</h2>
+        <p id="modeDesc">Active protection and stain defense for your day.</p>
+    </div>
+
+    <div id="ingredientGrid"></div>
+
+    <div class="clean-standard">
+        <strong style="text-transform: uppercase; letter-spacing: 1px;">The Binaca Standard</strong>
+        <div style="margin-top:15px;">
+            <span class="tag">0% SLS</span>
+            <span class="tag">0% Parabens</span>
+            <span class="tag">0% Artificial Dyes</span>
+            <span class="tag">100% Vegan</span>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 BINACA ORAL WELLNESS | JAI HIND COLLEGE PROJECT
+</footer>
+
+<script>
+    const amIngredients = [
+        { name: "Sodium Fluoride (NaF)", benefit: "Hardens enamel to resist daytime acid attacks from food and caffeine." },
+        { name: "Zinc Citrate", benefit: "A natural mineral antimicrobial providing a 12-hour barrier for social confidence." },
+        { name: "PVP", benefit: "An invisible film-former that acts as a 'stain-guard' against tea and coffee pigments." },
+        { name: "Hydrated Silica", benefit: "Ultra-fine polishing agents that gently lift morning surface stains." },
+        { name: "Sodium Cocoyl Glutamate", benefit: "A coconut-derived cleanser that foams without irritating sensitive tissues." },
+        { name: "Caffeine Extract", benefit: "Stimulates gum microcirculation for an energizing, healthy daytime glow." }
+    ];
+
+    const pmIngredients = [
+        { name: "Nano-Hydroxyapatite (nHAp)", benefit: "Biomimetic 'Liquid Enamel' that fills microscopic cracks and rebuilds density." },
+        { name: "Xylitol", benefit: "Natural birch sugar that neutralizes pH and starves decay-causing bacteria." },
+        { name: "Potassium Nitrate", benefit: "Calms dental nerves to provide long-term relief from sensitivity during rest." },
+        { name: "Aloe Vera & Chamomile", benefit: "Soothing botanical extracts that reduce inflammation and heal gum tissue." },
+        { name: "Arginine", benefit: "An amino acid that creates the perfect alkaline environment for remineralization." },
+        { name: "Vitamin E", benefit: "A potent antioxidant that protects oral mucosa and repairs tissues overnight." }
+    ];
+
+    function toggleTheme() {
+        const body = document.getElementById('themeBody');
+        const btn = document.getElementById('modeBtn');
+        const title = document.getElementById('modeTitle');
+        const desc = document.getElementById('modeDesc');
+
+        if (body.classList.contains('am-mode')) {
+            body.classList.replace('am-mode', 'pm-mode');
+            btn.innerText = "Switch to AM Ritual";
+            title.innerText = "🌙 Moonlit Repair (PM)";
+            desc.innerText = "Deep remineralization and nighttime healing while you sleep.";
+            renderIngredients(pmIngredients);
+        } else {
+            body.classList.replace('pm-mode', 'am-mode');
+            btn.innerText = "Switch to PM Ritual";
+            title.innerText = "☀️ Sunrise Shield (AM)";
+            desc.innerText = "Active protection and stain defense for your day.";
+            renderIngredients(amIngredients);
+        }
+    }
+
+    function renderIngredients(list) {
+        const grid = document.getElementById('ingredientGrid');
+        grid.innerHTML = list.map(ing => `
+            <div class="ing-card">
+                <span class="ing-name">${ing.name}</span>
+                <p class="ing-benefit">${ing.benefit}</p>
+            </div>
+        `).join('');
+    }
+
+    renderIngredients(amIngredients);
+</script>
+</body>
+</html>
